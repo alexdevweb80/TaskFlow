@@ -282,3 +282,83 @@ body {
     pointer-events: none;
     z-index: 1500;
 }
+
+/* ─── Responsive ─── */
+
+/* Tablet  (≤ 900px) */
+@media (max-width: 900px) {
+    #hero h1 {
+        font-size: 2.8rem;
+    }
+
+    .columns {
+        gap: 0.75rem;
+    }
+
+    .column {
+        transform: none; /* disable 3-D tilt on small screens */
+    }
+
+    .column:hover {
+        transform: none;
+    }
+}
+
+/* Mobile (≤ 600px) */
+@media (max-width: 600px) {
+    #hero h1 {
+        font-size: 2rem;
+    }
+
+    .neon-glass {
+        font-size: 1rem;
+        padding: 0.8rem 1.4rem;
+    }
+
+    #board {
+        padding: 1rem 0.5rem;
+    }
+
+    .columns {
+        flex-direction: column;
+        height: auto;
+        gap: 1rem;
+    }
+
+    .column {
+        flex: unset;
+        width: 100%;
+        transform: none;
+        min-height: 180px;
+    }
+
+    .column:hover {
+        transform: none;
+    }
+
+    /* Modal full-width on mobile */
+    .modal-content {
+        width: 95%;
+        padding: 1.2rem;
+    }
+
+    /* Toast at the bottom on mobile */
+    .toast {
+        top: auto;
+        bottom: 1rem;
+        right: 50%;
+        transform: translateX(50%);
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+    }
+
+    @keyframes toastIn {
+        from { opacity: 0; transform: translateX(50%) translateY(20px); }
+        to   { opacity: 1; transform: translateX(50%) translateY(0); }
+    }
+
+    @keyframes toastOut {
+        from { opacity: 1; transform: translateX(50%) translateY(0); }
+        to   { opacity: 0; transform: translateX(50%) translateY(20px); }
+    }
+}
