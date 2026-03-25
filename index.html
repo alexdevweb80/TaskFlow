@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Task Manager</title>
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Hero Section with centered header and neon glass button -->
+    <section id="hero">
+        <h1>TaskFlow</h1>
+        <button id="openBoardBtn" class="neon-glass">Accéder au tableau</button>
+    </section>
+
+    <!-- Board Section (initially hidden) -->
+    <section id="board" class="hidden">
+        <div class="columns">
+            <div class="column" data-status="todo">
+                <h2>À faire</h2>
+                <div class="cards" id="todoCards"></div>
+                <button class="add-card" data-status="todo">+ Ajouter une tâche</button>
+            </div>
+            <div class="column" data-status="inprogress">
+                <h2>En cours</h2>
+                <div class="cards" id="inprogressCards"></div>
+                <button class="add-card" data-status="inprogress">+ Ajouter une tâche</button>
+            </div>
+            <div class="column" data-status="done">
+                <h2>Terminé</h2>
+                <div class="cards" id="doneCards"></div>
+                <button class="add-card" data-status="done">+ Ajouter une tâche</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for adding / editing a task -->
+    <div id="taskModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="modalTitle">Nouvelle tâche</h3>
+            <input type="text" id="taskTitle" placeholder="Titre" />
+            <textarea id="taskDesc" placeholder="Description"></textarea>
+            <input type="text" id="taskTag" placeholder="Tag (ex: #urgent)" />
+            <button id="saveTaskBtn">Enregistrer</button>
+        </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast hidden">
+        <span id="toastIcon">🎵</span>
+        <span id="toastMsg">Tâche terminée !</span>
+    </div>
+
+    <!-- Confetti canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <script src="app.js"></script>
+</body>
+</html>

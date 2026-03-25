@@ -1,0 +1,284 @@
+/* Neon Cyberpunk Theme */
+:root {
+    --neon-cyan: #00ffff;
+    --neon-magenta: #ff00ff;
+    --bg-dark: #0a0a0a;
+    --bg-gradient: linear-gradient(135deg, #0a0a0a, #1a1a2e);
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --transition-speed: 0.4s;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-gradient);
+    color: #e0e0e0;
+    overflow-x: hidden;
+}
+
+/* Hero Section */
+#hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 2rem;
+}
+
+#hero h1 {
+    font-size: 4rem;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan);
+}
+
+/* Neon Glass Button */
+.neon-glass {
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    color: var(--neon-magenta);
+    background: var(--glass-bg);
+    border: 2px solid var(--neon-magenta);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 10px var(--neon-magenta), 0 0 20px var(--neon-magenta);
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+}
+
+.neon-glass:hover {
+    background: var(--glass-bg);
+    box-shadow: 0 0 20px var(--neon-cyan), 0 0 30px var(--neon-cyan);
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+}
+
+/* Board Layout */
+#board {
+    min-height: 100vh;
+    perspective: 1200px;
+    transform-style: preserve-3d;
+    opacity: 0;
+    transition: opacity var(--transition-speed) ease;
+    padding: 2rem;
+}
+
+#board.visible {
+    opacity: 1;
+}
+
+.columns {
+    display: flex;
+    gap: 1rem;
+    height: calc(100vh - 4rem);
+}
+
+.column {
+    flex: 1;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    transform: rotateY(15deg);
+    transition: transform var(--transition-speed) ease;
+}
+
+.column:hover {
+    transform: rotateY(0deg);
+}
+
+.column h2 {
+    text-align: center;
+    color: var(--neon-cyan);
+    margin-top: 0;
+    text-shadow: 0 0 5px var(--neon-cyan);
+}
+
+.add-card {
+    margin-top: auto;
+    background: var(--glass-bg);
+    border: 1px solid var(--neon-magenta);
+    color: var(--neon-magenta);
+    padding: 0.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background var(--transition-speed) ease;
+}
+
+.add-card:hover {
+    background: var(--neon-magenta);
+    color: #000;
+}
+
+/* Card Styling */
+.card {
+    background: var(--glass-bg);
+    border-left: 4px solid var(--neon-cyan);
+    border-radius: 8px;
+    padding: 0.8rem;
+    margin: 0.5rem 0;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    position: relative;
+    transition: transform var(--transition-speed) ease;
+}
+
+.card:hover {
+    transform: scale(1.02);
+}
+
+.card .tag {
+    position: absolute;
+    top: 4px;
+    right: 8px;
+    font-size: 0.8rem;
+    color: var(--neon-magenta);
+}
+
+.card .actions {
+    margin-top: 0.5rem;
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+}
+
+.card button {
+    background: none;
+    border: none;
+    color: var(--neon-magenta);
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: var(--glass-bg);
+    padding: 2rem;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px var(--neon-cyan);
+    color: #e0e0e0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.modal-content input,
+.modal-content textarea {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 6px;
+    background: rgba(255,255,255,0.1);
+    color: #e0e0e0;
+    resize: vertical;
+}
+
+.modal-content .close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--neon-magenta);
+}
+
+#saveTaskBtn {
+    background: var(--neon-cyan);
+    border: none;
+    color: #000;
+    padding: 0.8rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background var(--transition-speed);
+}
+
+#saveTaskBtn:hover {
+    background: var(--neon-magenta);
+}
+
+/* ─── Completion Toast ─── */
+.toast {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(0, 0, 0, 0.75);
+    border: 1.5px solid var(--neon-cyan);
+    box-shadow: 0 0 16px var(--neon-cyan), 0 0 32px var(--neon-cyan);
+    color: var(--neon-cyan);
+    padding: 0.8rem 1.4rem;
+    border-radius: 12px;
+    font-size: 1rem;
+    backdrop-filter: blur(10px);
+    animation: toastIn 0.4s ease forwards;
+}
+
+.toast.hidden {
+    display: none;
+}
+
+.toast.fade-out {
+    animation: toastOut 0.5s ease forwards;
+}
+
+@keyframes toastIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes toastOut {
+    from { opacity: 1; transform: translateY(0); }
+    to   { opacity: 0; transform: translateY(-20px); }
+}
+
+/* ─── Card completion glow animation ─── */
+.card.completed {
+    animation: cardGlow 0.8s ease;
+}
+
+@keyframes cardGlow {
+    0%   { box-shadow: 0 0 0px var(--neon-cyan); transform: scale(1); }
+    40%  { box-shadow: 0 0 30px var(--neon-cyan), 0 0 60px var(--neon-cyan); transform: scale(1.04); }
+    100% { box-shadow: 0 0 0px var(--neon-cyan); transform: scale(1); }
+}
+
+/* ─── Confetti Canvas ─── */
+#confettiCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1500;
+}
